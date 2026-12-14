@@ -1,59 +1,19 @@
-
-class Permissions {
-
-    static int grant(int current, int flag) {
-        return current | flag;
-    }
-    static int revoke(int current, int flag) {
-        return current & ~flag;
-    }
-
-    static boolean has(int current, int flag) {
-        return (current & flag) != 0;
-    }
-
-    static int toggle(int current, int flag) {
-        return current ^ flag;
-    }
-
-    static String describe(int current) {
-        String result = "";
-
-        if (has(current, 1))
-            result += "ENTER|";
-
-        if (has(current, 2))
-            result += "LOCK|";
-
-        if (has(current, 4))
-            result += "GUEST|";
-
-        if (has(current, 8))
-            result += "FREEZE|";
-
-        if (result.equals(""))
-            return "NONE";
-
-        return result.substring(0, result.length() - 1);
-    }
-}
+import java.util.Arrays;
 
 public class Main {
+    public static double[] extractWindow(double[] samples, int start, int end) {
+        if (start < 0 || start > end) {
+            throw new IllegalArgumentException("Invalid range");
+        }
+
+        return Arrays.copyOfRange(samples, start, end);
+    }
+
     public static void main(String[] args) {
+        double[] samples = {10.5, 20.5, 30.5, 40.5};
 
-        int permission = 0;
+        double[] result = extractWindow(samples, 1, 6);
 
-        permission = Permissions.grant(permission, 1);
-        permission = Permissions.grant(permission, 4);
-        System.out.println("After Grant: " +
-                Permissions.describe(permission));
-
-        permission = Permissions.toggle(permission, 2);
-        System.out.println("After Toggle: " +
-                Permissions.describe(permission));
-
-        permission = Permissions.revoke(permission, 1);
-        System.out.println("After Revoke: " +
-                Permissions.describe(permission));
+        System.out.println(Arrays.toString(result));
     }
 }
